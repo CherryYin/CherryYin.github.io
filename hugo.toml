@@ -1,0 +1,117 @@
+# ─────────────────────────────────────────────
+# Hugo + PaperMod 配置
+# ─────────────────────────────────────────────
+baseURL = "https://CherryYin.github.io/"
+locale = "zh-cn"
+defaultContentLanguage = "zh-cn"
+title = "Cherry's Knowledge"
+theme = "PaperMod"
+paginate = 10
+enableRobotsTXT = true
+enableEmoji = true
+buildDrafts = false
+buildFuture = false
+pygmentsUseClasses = true
+
+# ─────────────────────────────────────────────
+# 站点参数
+# ─────────────────────────────────────────────
+[params]
+  env = "production"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowWordCount = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  disableSpecial1stPost = true
+  disableHLJS = true
+  hideMeta = false
+  hideSummary = false
+  searchHidden = false
+  description = "CherryYin 的知识沉淀与思考笔记"
+  author = ["CherryYin"]
+  DateFormat = "2006-01-02"
+
+  [params.homeInfoParams]
+    Title = "你好 👋"
+    Content = """
+    这里是 **CherryYin** 的知识博客，记录我在工程、知识与 AI 方向的实践与思考。
+    - 📝 文章随手写，沉淀成体系
+    - 🔍 右上角可全文搜索
+    - 🌗 支持明暗主题切换
+    """
+
+  [[params.socialIcons]]
+    name = "github"
+    title = "GitHub"
+    url = "https://github.com/CherryYin"
+
+  [params.assets]
+    disableHLJS = true
+
+  [params.cover]
+    hidden = true
+    hiddenInList = true
+    hiddenInSingle = false
+
+  [params.editPost]
+    URL = "https://github.com/CherryYin/CherryYin.github.io/edit/main/content"
+    Text = "提出修改建议"
+    appendFilePath = true
+
+  [params.fuse]
+    ignoreLocation = true
+    isCaseSensitive = false
+    minMatchCharLength = 2
+
+# ─────────────────────────────────────────────
+# 输出格式：首页额外输出 RSS 与 JSON（供搜索用）
+# ─────────────────────────────────────────────
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+# ─────────────────────────────────────────────
+# Markdown 渲染
+# ─────────────────────────────────────────────
+[markup]
+  [markup.highlight]
+    anchorLineNos = false
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    noClasses = true
+    style = "monokai"
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.parser]
+      [markup.goldmark.parser.attribute]
+        title = true
+  [markup.tableOfContents]
+    endLevel = 3
+    ordered = false
+    startLevel = 2
+
+# ─────────────────────────────────────────────
+# 导航菜单
+# ─────────────────────────────────────────────
+[[menu.main]]
+  identifier = "archives"
+  name = "归档"
+  url = "/archives/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "tags"
+  name = "标签"
+  url = "/tags/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "search"
+  name = "搜索"
+  url = "/search/"
+  weight = 30
