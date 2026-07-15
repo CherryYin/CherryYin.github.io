@@ -5,6 +5,7 @@ draft: false
 tags: ["AI", "知识管理", "个人项目"]
 categories: ["项目记录"]
 summary: "一个长期项目起点：做一个能记录、理解我并主动成为上下文的 AI 私人知识和日常管家。"
+translationKey: "personal-knowledge-starter"
 ShowToc: true
 TocOpen: true
 ---

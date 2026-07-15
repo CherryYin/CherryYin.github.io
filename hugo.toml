@@ -1,10 +1,9 @@
 # ─────────────────────────────────────────────
-# Hugo + PaperMod 配置
+# Hugo + PaperMod 双语配置（中文 / English）
 # ─────────────────────────────────────────────
 baseURL = "https://CherryYin.github.io/"
-locale = "zh-cn"
 defaultContentLanguage = "zh-cn"
-title = "Cherry's Knowledge"
+defaultContentLanguageInSubdir = false
 theme = "PaperMod"
 paginate = 10
 enableRobotsTXT = true
@@ -14,7 +13,7 @@ buildFuture = false
 pygmentsUseClasses = true
 
 # ─────────────────────────────────────────────
-# 站点参数
+# 全局参数（两种语言共享）
 # ─────────────────────────────────────────────
 [params]
   env = "production"
@@ -31,18 +30,8 @@ pygmentsUseClasses = true
   hideMeta = false
   hideSummary = false
   searchHidden = false
-  description = "CherryYin 的知识沉淀与思考笔记"
-  author = ["CherryYin"]
+  displayFullLangName = true
   DateFormat = "2006-01-02"
-
-  [params.homeInfoParams]
-    Title = "你好 👋"
-    Content = """
-    这里是 **CherryYin** 的知识博客，记录我在工程、知识与 AI 方向的实践与思考。
-    - 📝 文章随手写，沉淀成体系
-    - 🔍 右上角可全文搜索
-    - 🌗 支持明暗主题切换
-    """
 
   [[params.socialIcons]]
     name = "github"
@@ -57,18 +46,13 @@ pygmentsUseClasses = true
     hiddenInList = true
     hiddenInSingle = false
 
-  [params.editPost]
-    URL = "https://github.com/CherryYin/CherryYin.github.io/edit/main/content"
-    Text = "提出修改建议"
-    appendFilePath = true
-
   [params.fuse]
     ignoreLocation = true
     isCaseSensitive = false
     minMatchCharLength = 2
 
 # ─────────────────────────────────────────────
-# 输出格式：首页额外输出 RSS 与 JSON（供搜索用）
+# 输出格式
 # ─────────────────────────────────────────────
 [outputs]
   home = ["HTML", "RSS", "JSON"]
@@ -95,23 +79,88 @@ pygmentsUseClasses = true
     ordered = false
     startLevel = 2
 
-# ─────────────────────────────────────────────
-# 导航菜单
-# ─────────────────────────────────────────────
-[[menu.main]]
-  identifier = "archives"
-  name = "归档"
-  url = "/archives/"
-  weight = 10
+# ═════════════════════════════════════════════
+# 语言：中文（默认，无 URL 前缀）
+# ═════════════════════════════════════════════
+[languages.zh-cn]
+  languageName = "中文"
+  contentDir = "content/zh-cn"
+  weight = 1
+  title = "Cherry's Knowledge"
 
-[[menu.main]]
-  identifier = "tags"
-  name = "标签"
-  url = "/tags/"
-  weight = 20
+  [languages.zh-cn.params]
+    description = "CherryYin 的知识沉淀与思考笔记"
+    author = ["CherryYin"]
 
-[[menu.main]]
-  identifier = "search"
-  name = "搜索"
-  url = "/search/"
-  weight = 30
+    [languages.zh-cn.params.editPost]
+      URL = "https://github.com/CherryYin/CherryYin.github.io/edit/main/content/zh-cn"
+      Text = "提出修改建议"
+      appendFilePath = true
+
+    [languages.zh-cn.params.homeInfoParams]
+      Title = "你好 👋"
+      Content = """
+      这里是 **CherryYin** 的知识博客，记录我在工程、知识与 AI 方向的实践与思考。
+      - 📝 文章随手写，沉淀成体系
+      - 🔍 右上角可全文搜索
+      - 🌗 支持明暗主题与中英切换
+      """
+
+  [[languages.zh-cn.menu.main]]
+    identifier = "archives"
+    name = "归档"
+    url = "/archives/"
+    weight = 10
+  [[languages.zh-cn.menu.main]]
+    identifier = "tags"
+    name = "标签"
+    url = "/tags/"
+    weight = 20
+  [[languages.zh-cn.menu.main]]
+    identifier = "search"
+    name = "搜索"
+    url = "/search/"
+    weight = 30
+
+# ═════════════════════════════════════════════
+# 语言：English（/en/ 前缀）
+# ═════════════════════════════════════════════
+[languages.en]
+  languageName = "English"
+  contentDir = "content/en"
+  weight = 2
+  title = "Cherry's Knowledge"
+
+  [languages.en.params]
+    description = "CherryYin's notes on engineering, knowledge, and AI."
+    author = ["CherryYin"]
+
+    [languages.en.params.editPost]
+      URL = "https://github.com/CherryYin/CherryYin.github.io/edit/main/content/en"
+      Text = "Suggest Edit"
+      appendFilePath = true
+
+    [languages.en.params.homeInfoParams]
+      Title = "Hi there 👋"
+      Content = """
+      **CherryYin**'s knowledge blog — notes on engineering, knowledge, and AI.
+      - 📝 Write freely, build a system over time
+      - 🔍 Full-text search in the top right
+      - 🌗 Light/dark theme + EN/ZH toggle
+      """
+
+  [[languages.en.menu.main]]
+    identifier = "archives"
+    name = "Archives"
+    url = "/archives/"
+    weight = 10
+  [[languages.en.menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    url = "/tags/"
+    weight = 20
+  [[languages.en.menu.main]]
+    identifier = "search"
+    name = "Search"
+    url = "/search/"
+    weight = 30
