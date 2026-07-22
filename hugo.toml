@@ -18,6 +18,7 @@ pygmentsUseClasses = true
 [params]
   env = "production"
   defaultTheme = "auto"
+  disableThemeToggle = false
   ShowReadingTime = true
   ShowWordCount = true
   ShowPostNavLinks = true
@@ -98,12 +99,14 @@ pygmentsUseClasses = true
       appendFilePath = true
 
     [languages.zh-cn.params.homeInfoParams]
-      Title = "你好 👋"
+      Title = "你好，我是 Cherry。"
       Content = """
-      这里是 **CherryYin** 的知识博客，记录我在工程、知识与 AI 方向的实践与思考。
-      - 📝 文章随手写，沉淀成体系
-      - 🔍 右上角可全文搜索
-      - 🌗 支持明暗主题与中英切换
+      这里记录我在 **工程、知识管理与 AI** 上的长期实践。
+      写项目、写判断、写过程，也写那些慢慢变清晰的结构。
+      
+      - 文章偏长期主义，尽量写清为什么
+      - 关注能落地的系统设计与真实权衡
+      - 支持搜索、明暗主题与中英切换
       """
 
   [[languages.zh-cn.menu.main]]
@@ -141,12 +144,14 @@ pygmentsUseClasses = true
       appendFilePath = true
 
     [languages.en.params.homeInfoParams]
-      Title = "Hi there 👋"
+      Title = "Hi, I'm Cherry."
       Content = """
-      **CherryYin**'s knowledge blog — notes on engineering, knowledge, and AI.
-      - 📝 Write freely, build a system over time
-      - 🔍 Full-text search in the top right
-      - 🌗 Light/dark theme + EN/ZH toggle
+      A long-term notebook on **engineering, knowledge systems, and AI**.
+      I write about projects, decisions, trade-offs, and ideas that become clearer over time.
+      
+      - Essays with a builder's perspective
+      - Systems, architecture, and practical judgment
+      - Search, dark mode, and bilingual reading
       """
 
   [[languages.en.menu.main]]
